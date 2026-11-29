@@ -1,0 +1,107 @@
+# MediBook Project Documentation 🏥
+
+MediBook is a state-of-the-art, full-stack healthcare ecosystem designed tailored for modern Sri Lanka. It connects patients, doctors, pharmacists, and administrators in a single, seamless digital environment.
+
+---
+
+## 🌟 Key Features
+
+### 1. Patient Experience
+- **Expert Appointment Booking**: Instant booking with specialists across multiple departments.
+- **Telemedicine (Video Call)**: Secure, high-quality video consultations using Jitsi Meet integration.
+- **Medicine Shop**: A full e-commerce experience for medicine with LKR pricing and doorstep delivery.
+- **Prescription Integration**: Order medicines directly by linking a digital Prescription ID.
+- **Health Vitals Tracking**: Monitor and visualize heart rate, BP, and other vitals in real-time.
+- **Medical Records Vault**: Securely store and share digital medical reports (PDFs/Images).
+
+### 2. Doctor Capabilities
+- **Digital Consulting**: Manage appointments and join video calls with a single click.
+- **Slot Management**: Precise control over availability and time slots.
+- **Patient History Access**: Immediate access to a patient's medical records during consultations.
+- **Earnings Dashboard**: Track revenue and patient outreach metrics.
+
+### 3. Pharmacist Management
+- **Inventory Control**: Add, edit, and manage medicine stock and pricing (in LKR).
+- **Order Fulfillment**: Track and fulfill medicine orders, verifying prescriptions where necessary.
+
+### 4. Admin Control
+- **System Integrity**: Centralized dashboard to manage doctors, patients, and pharmacies.
+- **Department Management**: Add or remove hospital departments.
+
+---
+
+## 🤖 AI Features
+
+MediBook leverages AI to streamline the healthcare journey:
+
+### AI Symptom Analyzer
+A heuristic-driven engine that maps user symptoms to medical specialties and recommends the best-rated doctors instantly.
+- **Logic**: NLP-based keyword mapping (e.g., "chest pain" -> Cardiology).
+- **Action**: Provides an immediate "Next Step" suggestion and a medical disclaimer.
+
+### AI Health Assistant
+A conversational interface that provides health guidance and symptom-based triage.
+
+```javascript
+// AI Analysis Logic snippet (server/controllers/aiController.js)
+const mapping = {
+    'Cardiologist': ['heart', 'chest pain', 'palpitation'],
+    'Dermatologist': ['skin', 'rash', 'itch']
+};
+// Analyzes input strictly to recommend the right specialist
+```
+
+---
+
+## 🛰️ API Ecosystem
+
+The system communicates via a robust RESTful API architecture.
+
+| Feature | Base Endpoint | Primary Actions |
+| :--- | :--- | :--- |
+| **Authentication** | `/api/auth` | Login, Register, Forgot Password |
+| **Appointments** | `/api/appointments` | Book, Update Status, Fetch History |
+| **Pharmacy** | `/api/pharmacy` | Manage Medicine, Place Orders |
+| **Health Vitals** | `/api/vitals` | Log Vitals, Fetch Trends |
+| **AI Services** | `/api/ai` | Symptom Analysis, Health Assistant |
+| **Records**| `/api/records` | Upload Reports, Access History |
+
+---
+
+## 📋 System Flow (Step-by-Step)
+
+1. **Onboarding**: Patient registers and verifies their account.
+2. **Discovery**: Patient selects a doctor from the "Find Doctors" explorer.
+3. **Booking**: Patient selects a slot and pays the consultation fee in **LKR**.
+4. **Consultation**: Doctor and Patient join a **Live Video Call** via Jitsi integration.
+5. **Prescription**: Doctor generates a digital prescription; Patient triggers an order.
+6. **Pharmacy**: Order is routed to the pharmacist who fulfills it; Patient monitors status.
+
+---
+
+## 📂 Page Structure
+
+MediBook uses **35+ pages** across 4 unique roles:
+
+### Auth (3)
+- Login, Register, Forgot Password.
+
+### Patient (13)
+- Dashboard, Find Doctors, Bookings, Payment, Vitals, AI Assistant, Medical Vault, Medicine Shop, Pharmacy Orders, Messages, Profile.
+
+### Doctor (6)
+- Consultation Dashboard, Manage Slots, Earnings Tracking, Patient Messenger, Profile.
+
+### Pharmacist (3)
+- Order Tracking, Inventory Management, Profile.
+
+### Admin (7)
+- System Stats, Manage Doctors/Patients, Revenue analytics, Department Control.
+
+---
+
+## 🛠️ Technology Stack
+- **Frontend**: React, React Router, Axios, Hot-Toast, Jitsi Meet SDK.
+- **Backend**: Node.js, Express, JWT, BcryptJS, Multer (File Uploads).
+- **Database**: MongoDB (Mongoose ODM).
+- **Currency**: Sri Lankan Rupee (LKR).
